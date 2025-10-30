@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daftar Pengaduan Warga</title>
+</head>
+<body>
+    <h1>Daftar Pengaduan Warga</h1>
+
+    {% if pengaduan_list %}
+        <ul>
+    {% for pengaduan in pengaduan_list %}
+        <li>
+            <a href="{% url 'pengaduan_detail' pengaduan.pk %}">
+                <strong>{{ pengaduan.judul }}</strong>
+            </a><br>
+            Dilaporkan oleh: {{ pengaduan.pelapor.nama_lengkap }}
+        </li>
+    {% endfor %}
+</ul>
+
+    {% else %}
+        <p>Tidak ada pengaduan.</p>
+    {% endif %}
+</body>
+</html>
