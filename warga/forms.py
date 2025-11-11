@@ -9,4 +9,4 @@ class WargaForm(forms.ModelForm):
 class PengaduanForm(forms.ModelForm):
     class Meta:
         model = Pengaduan
-        fields = '__all__'
+        fields = ['judul', 'deskripsi', 'status', 'pelapor']
